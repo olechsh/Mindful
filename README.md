@@ -57,3 +57,14 @@ Official setup references:
 - https://firebase.google.com/docs/firestore/security/rules-conditions
 - https://firebase.google.com/docs/storage/web/download-files
 - https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site
+
+## Updating an existing Mindful installation (v2)
+
+This package retains the supplied Firebase web configuration, security rules and original interface. Replace the files at the root of the existing GitHub Pages repository (especially index.html and sw.js). Do not create a new Firebase project or change your existing public deployment URL. No new database rules or database migration are required. Open Mindful online once after deploying the update; the service worker cache version is incremented to v2.
+
+- Existing person records, default field data, media, custom sections, links and settings remain compatible.
+- New criteria are stored within their existing person record as section-specific items. Default field renames use label overrides; deleted default fields retain an explicit deletion marker, so they do not reappear after reload. Canonical field keys remain stable for date, age, color and search behavior. A removed default can be restored explicitly in its section's edit view.
+- My Profile is a reserved person record inside the same private user collection. It initially displays the existing mini-profile name, age and gender and is saved on the first resume edit. It is excluded from Saved people, the ordinary Library search, and Recent profiles. It may be linked to another saved person from its Connected people section.
+- Home instant search uses the same matching logic as the Library and includes custom criterion names and values. The previous upcoming dates list remains available, but the Dates in 30 days stat is replaced with My Profile.
+- Backup format remains version 1. New criteria and the personal resume are included, with their media. Export a fresh backup before replacing the app files. Existing backups remain importable. Guest personal-resume data is merged into an existing account personal resume on login; populated incoming fields and added criteria take precedence.
+- The supplied icon artwork is unchanged. PNG versions are included because the original manifest and offline cache reference PNG filenames.
